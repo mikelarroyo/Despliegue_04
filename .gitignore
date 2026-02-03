@@ -1,0 +1,24 @@
+# --- Seguridad ---
+.env
+# ¡OJO! No ignores .env.example, ese sí se sube
+
+# --- Sistema Operativo ---
+.DS_Store
+Thumbs.db
+._*
+
+# --- IDEs (Visual Studio Code, etc) ---
+.vscode/
+.idea/
+*.swp
+
+# --- Docker & Logs ---
+*.log
+npm_data/
+npm_letsencrypt/
+prometheus_data/
+grafana_data/
+
+# --- Excepciones importantes para la entrega ---
+# Aseguramos que el CSV de alumnos SÍ se suba, aunque ignoremos otros CSVs si quisieras
+!dns_aula/coredns/students.csv
