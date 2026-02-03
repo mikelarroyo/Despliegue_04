@@ -1,0 +1,12 @@
+services:
+  web-test:
+    image: nginxdemos/hello
+    container_name: web_prueba_mikel
+    restart: always
+    networks:
+      - default
+
+networks:
+  default:
+    name: red_servidor  # IMPORTANTE: Asegúrate de que este nombre coincide con la red de tu Proxy
+    external: true

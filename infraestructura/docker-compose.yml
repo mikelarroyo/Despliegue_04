@@ -1,0 +1,29 @@
+services:
+  nginx-proxy:
+    image: 'jc21/nginx-proxy-manager:latest'
+    container_name: proxy_inverso
+    restart: always
+    ports:
+      - '80:80'
+      - '443:443'
+      - '81:81'
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: monitor_prometheus
+    restart: always
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: monitor_grafana
+    restart: always
+    ports:
+      - '3000:3000'
+
+networks:
+  default:
+    external: true
+    name: red_servidor

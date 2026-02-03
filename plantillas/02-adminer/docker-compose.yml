@@ -1,0 +1,14 @@
+services:
+  adminer:
+    image: adminer
+    container_name: adminer_prueba_mikel
+    restart: always
+    ports:
+      - 8080:8080
+    networks:
+      - default
+
+networks:
+  default:
+    name: red_servidor
+    external: true

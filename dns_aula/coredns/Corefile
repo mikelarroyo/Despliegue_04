@@ -1,0 +1,29 @@
+# CoreDNS config
+# Autoritativo para juanma.local + reenvío para el resto de dominios.
+
+juanma.local:53 {
+    log
+    errors
+    hosts /zones/students.hosts {
+        fallthrough
+    }
+    file /zones/juanma.local.db
+}
+
+2daw:53 {
+    log
+    errors
+    hosts /zones/students.hosts {
+        fallthrough
+    }
+    file /zones/2daw.db
+}
+
+.:53 {
+    log
+    errors
+    forward . 1.1.1.1 8.8.8.8 {
+        force_tcp
+    }
+    cache 30
+}
